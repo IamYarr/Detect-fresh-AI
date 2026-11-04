@@ -1,4 +1,5 @@
 <img width="2752" height="884" alt="Thumbnail" src="https://github.com/user-attachments/assets/09895d24-e3af-4e17-8f92-75983b010f7a" />
+
 # 🍅 Fruit and Vegetable Freshness Control (Computer Vision)
 
 Prototype of a local machine vision system for assessing food quality and classifying food products. The system determines the condition of the product in a photograph, returning the predicted class and confidence level. If the confidence is below a specified threshold, the `[MANUAL_REVIEW]` mechanism is triggered to transfer the product for manual inspection.
