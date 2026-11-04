@@ -1,52 +1,52 @@
-# 🍅 Контроль свежести овощей и фруктов (Computer Vision)
+# 🍅 Fruit and Vegetable Freshness Control (Computer Vision)
 
-Прототип локальной системы машинного зрения для оценки качества и классификации продуктов питания. Система определяет состояние продукта на фотографии, возвращает предсказанный класс и уровень уверенности (confidence). При уверенности ниже заданного порога срабатывает механизм `[MANUAL_REVIEW]` для перевода продукта на ручной контроль.
+Prototype of a local machine vision system for assessing food quality and classifying food products. The system determines the condition of the product in a photograph, returning the predicted class and confidence level. If the confidence is below a specified threshold, the `[MANUAL_REVIEW]` mechanism is triggered to transfer the product for manual inspection.
 
-Проект выполнен в рамках задания «Свежесть овощей и фруктов». По умолчанию используется архитектура MobileNetV3-Small, но возможна интеграция другой модели.
+The project was completed as part of the "Fruit and Vegetable Freshness" task. By default, the MobileNetV3-Small architecture is used, but integration of another model is possible.
 
-## 📦 Классификация
-Система классифицирует продукцию на 3 категории:
-1. 🍏 `FRESH` — Без дефектов, годен к продаже.
-2. 🍋 `MINOR_DEFECT` — Легкие признаки порчи (мелкие пятна, мягкость). Годен к уценке.
-3. 🥔 `SPOILED` — Явная порча (плесень, гниль). Не годен к продаже.
+## 📦 Classification
+The system classifies products into 3 categories:
+1. 🍏 `FRESH` — No defects, ready for sale.
+2. 🍋 `MINOR_DEFECT` — Slight signs of spoilage (small spots, softness). Suitable for markdown.
+3. 🥔 `SPOILED` — Obvious spoilage (mold, rot). Not suitable for sale.
 
-## ⚙️ Архитектура проекта
+## ⚙️ Project Architecture
 
 *   **`prepare_data.py`**
-    Утилита для балансировки датасета. Забирает исходные фотографии, присваивает им уникальные UUID и распределяет в пропорции 70/15/15 по директориям `train`, `val` и `test`.
+    Utility for balancing the dataset. Takes raw photos, assigns them unique UUIDs, and distributes them in a 70/15/15 ratio into the `train`, `val`, and `test` directories.
 *   **`dataset.py`**
-    Пайплайн загрузки данных. Формирует батчи и применяет аугментации (повороты, изменение яркости, размытие) через библиотеку Albumentations.
+    Data loading pipeline. Forms batches and applies augmentations (rotations, brightness adjustment, blurring) using the Albumentations library.
 *   **`model.py`**
-    Модуль инициализации. Выполняет загрузку базовых весов (Transfer Learning) и адаптацию классификатора под целевые классы.
+    Initialization module. Performs base weight loading (Transfer Learning) and adapts the classifier to the target classes.
 *   **`train.py`**
-    Основной цикл обучения. Реализует логику early stopping, сохраняя веса лучшей модели по результатам валидации после каждой эпохи.
+    Main training loop. Implements early stopping logic, saving the weights of the best model based on validation results after each epoch.
 *   **`inference.py`**
-    Скрипт предсказания. Вычисляет предполагаемый класс свежести тестовых фото с отрисовкой и формирует `inference_results.json`. При confidence < 0.65 товару присваивается флаг `[MANUAL_REVIEW]`.
+    Prediction script. Calculates the predicted freshness class of test photos with rendering and generates `inference_results.json`. If confidence < 0.65, the item is flagged for `[MANUAL_REVIEW]`.
 
-## 🚀 Развертывание и работа с данными
+## 🚀 Deployment and Data Handling
 
-Необходимые зависимости зафиксированы в `requirements.txt`. Рекомендуется выполнять установку в изолированном виртуальном окружении (venv, conda или аналоги).
+Required dependencies are pinned in `requirements.txt`. It is recommended to perform the installation in an isolated virtual environment (venv, conda, or similar).
 
-### 1. Подготовка датасета
-Перед началом обучения необходимо структурировать исходные данные:
-1. Создайте директорию `Resources/raw_img/`.
-2. Внутри создайте три папки в строгом соответствии с целевыми классами: `FRESH`, `MINOR_DEFECT` и `SPOILED`.
-3. Поместите неструктурированные фотографии в соответствующие папки.
-4. Выполните **`prepare_data.py`**
+### 1. Dataset Preparation
+Before starting training, the raw data must be structured:
+1. Create the `Resources/raw_img/` directory.
+2. Inside, create three folders strictly corresponding to the target classes: `FRESH`, `MINOR_DEFECT`, and `SPOILED`.
+3. Place the unstructured photos into the appropriate folders.
+4. Run **`prepare_data.py`**
 
-Скрипт автоматически сформирует итоговую структуру в `Resources/img/` с необходимым разделением на выборки.
+The script will automatically generate the final structure in `Resources/img/` with the necessary dataset splits.
 
-### 2. Обучение
-#### В случае использования стоковой модели:
-Запустите тренировочный цикл **`train.py`**. Веса лучшей модели будут сохранены в `Resources/models/mobilenetv3_freshness.pth`.
-#### В случае использования кастомной модели:
-Перед запуском модифицируйте скрипты **`model.py`** и **`train.py`** 
+### 2. Training
+#### When using the stock model:
+Run the training loop **`train.py`**. The weights of the best model will be saved in `Resources/models/mobilenetv3_freshness.pth`.
+#### When using a custom model:
+Modify the **`model.py`** and **`train.py`** scripts before running.
 
 
-### 3. Инференс
-Для тестирования модели на отложенной выборке и генерации результатов выполните **`inference.py`**
+### 3. Inference
+To test the model on the hold-out set and generate results, run **`inference.py`**
 
-## 📊 Результаты работы
-Результаты сохраняются в `Resources/results/`:
-- Изображения с отрисованным предсказанным классом и показателем confidence.
-- Структурированный `inference_results.json` для интеграции с внешними системами.
+## 📊 Results
+Results are saved in `Resources/results/`:
+- Images with the rendered predicted class and confidence score.
+- A structured `inference_results.json` for integration with external systems.
