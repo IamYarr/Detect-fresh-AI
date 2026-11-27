@@ -17,7 +17,7 @@ The system classifies products into 3 categories:
 *   **`prepare_data.py`**
     Dataset splitting utility. Copies raw photos (originals stay in `raw_img`), assigns them unique UUIDs, and distributes them in a 70/15/15 ratio into the `train`, `val`, and `test` directories, stratified per class. The split contents are recorded in `Resources/split.json` together with the seed used. This is a plain split: class balancing during training (e.g. `WeightedRandomSampler` or class weights) is not implemented.
     ```bash
-    python Resources/code/prepare_data.py --seed 42
+    python Resources/code/prepare_data.py --seed 7
     ```
 *   **`dataset.py`**
     Data loading pipeline. Forms batches and applies augmentations (rotations, brightness adjustment, blurring) using the Albumentations library.
@@ -26,7 +26,7 @@ The system classifies products into 3 categories:
 *   **`train.py`**
     Main training loop. Always runs for the full number of epochs (30). After each epoch the saved weights are overwritten only if the epoch qualifies as the best one: val_loss is not above the record and val_accuracy is not more than 0.1 below it (the tolerance protects a good checkpoint from small fluctuations). Early stopping is not implemented.
     ```bash
-    python Resources/code/train.py --seed 42
+    python Resources/code/train.py --seed 7
     ```
 *   **`inference.py`**
     Prediction script. Calculates the predicted freshness class of test photos with rendering and generates `inference_results.json`. If confidence < 0.65, the JSON record gets `needs_review: true` and the rendered image is labeled `[MANUAL_REVIEW]`. The 0.65 threshold is chosen manually and has not yet been validated with a threshold sweep.
@@ -55,13 +55,13 @@ You can also use your own dataset in the same format (three per-class folders in
 
 ### 1. Dataset Preparation
 ```bash
-python Resources/code/prepare_data.py --seed 42
+python Resources/code/prepare_data.py --seed 7
 ```
 The script **copies** photos from `raw_img` into `Resources/img/` (train/val/test); originals stay in place, so re-running is safe. The same seed reproduces the same split, which makes results comparable across runs and machines. The split contents are saved to `Resources/split.json`.
 
 ### 2. Training
 ```bash
-python Resources/code/train.py --seed 42
+python Resources/code/train.py --seed 7
 ```
 The weights of the best epoch are saved to `Resources/models/mobilenetv3_freshness.pth`.
 

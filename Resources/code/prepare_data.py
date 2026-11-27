@@ -97,7 +97,7 @@ def process_and_move_data(seed: int, move_files: bool, clean: bool):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Разделение датасета на train/val/test")
-    parser.add_argument("--seed", type=int, default=42,
+    parser.add_argument("--seed", type=int, default=7,
                         help="Зерно генератора случайности (фиксирует состав выборок)")
     parser.add_argument("--move", action="store_true",
                         help="Переносить файлы вместо копирования (по умолчанию копируются)")

@@ -120,7 +120,7 @@ def train_model(seed: int):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Обучение классификатора свежести")
-    parser.add_argument("--seed", type=int, default=42,
+    parser.add_argument("--seed", type=int, default=7,
                         help="Зерно генератора случайности (воспроизводимость)")
     args = parser.parse_args()
     train_model(seed=args.seed)

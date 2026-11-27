@@ -15,7 +15,7 @@
 *   **`prepare_data.py`**
     Утилита для разделения датасета. Копирует исходные фотографии (оригиналы остаются в `raw_img`), присваивает им уникальные UUID и распределяет в пропорции 70/15/15 по директориям `train`, `val` и `test`. Разделение по классам стратифицированное. Состав выборок фиксируется в `Resources/split.json` вместе с использованным seed. Это обычный сплит: балансировка классов при обучении (`WeightedRandomSampler`, веса классов) не реализована.
     ```bash
-    python Resources/code/prepare_data.py --seed 42
+    python Resources/code/prepare_data.py --seed 7
     ```
 *   **`dataset.py`**
     Пайплайн загрузки данных. Формирует батчи и применяет аугментации (повороты, изменение яркости, размытие) через библиотеку Albumentations.
@@ -24,7 +24,7 @@
 *   **`train.py`**
     Основной цикл обучения. Всегда проходит все эпохи (30). После каждой эпохи веса перезаписываются, если эпоха признаётся лучшей: val_loss не выше рекорда, а val_accuracy не ниже рекорда минус 0.1 (допуск защищает от потери хорошего чекпоинта при мелких колебаниях). Early stopping не реализован.
     ```bash
-    python Resources/code/train.py --seed 42
+    python Resources/code/train.py --seed 7
     ```
 *   **`inference.py`**
     Скрипт предсказания. Вычисляет предполагаемый класс свежести тестовых фото с отрисовкой и формирует `inference_results.json`. При confidence < 0.65 в JSON выставляется флаг `needs_review: true`, на изображении выводится метка `[MANUAL_REVIEW]`. Порог 0.65 выбран вручную и пока не проверен перебором порогов.
@@ -53,13 +53,13 @@ venv\Scripts\pip install -r requirements.txt   # Windows
 
 ### 1. Подготовка датасета
 ```bash
-python Resources/code/prepare_data.py --seed 42
+python Resources/code/prepare_data.py --seed 7
 ```
 Скрипт **копирует** фото из `raw_img` в `Resources/img/` (train/val/test), оригиналы остаются на месте, поэтому запуск повторно безопасен. Одинаковый seed даёт одинаковый состав выборок — сравнение результатов между запусками и людьми корректно. Состав сплита сохраняется в `Resources/split.json`.
 
 ### 2. Обучение
 ```bash
-python Resources/code/train.py --seed 42
+python Resources/code/train.py --seed 7
 ```
 Веса лучшей эпохи сохраняются в `Resources/models/mobilenetv3_freshness.pth`.
 
