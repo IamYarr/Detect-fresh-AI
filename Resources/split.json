@@ -1,0 +1,127 @@
+{
+  "seed": 7,
+  "splits": {
+    "FRESH": {
+      "train": [
+        "(10).jpg",
+        "(122).jpg",
+        "(124).jpg",
+        "(136).jpg",
+        "Screen Shot 2018-06-08 at 4.59.44 PM.png",
+        "Screen Shot 2018-06-08 at 4.59.49 PM.png",
+        "Screen Shot 2018-06-08 at 5.03.26 PM.png",
+        "Screen Shot 2018-06-08 at 5.05.06 PM.png",
+        "Screen Shot 2018-06-08 at 5.13.18 PM.png",
+        "Screen Shot 2018-06-12 at 10.00.00 PM.png",
+        "Screen Shot 2018-06-12 at 10.00.12 PM.png",
+        "Screen Shot 2018-06-12 at 10.00.37 PM.png",
+        "Screen Shot 2018-06-12 at 10.01.07 PM.png",
+        "Screen Shot 2018-06-12 at 10.02.09 PM.png",
+        "freshPotato (1).jpeg",
+        "freshPotato (1).png",
+        "freshPotato (11).jpg",
+        "freshPotato (115).jpg",
+        "freshPotato (124).jpg",
+        "freshStrawberry (10).jpg",
+        "freshStrawberry (100).jpg",
+        "freshStrawberry (24).jpg",
+        "freshStrawberry (28).jpg"
+      ],
+      "val": [
+        "(110).jpg",
+        "Screen Shot 2018-06-08 at 5.16.06 PM.png",
+        "freshPotato (111).jpg",
+        "freshStrawberry (149).jpg"
+      ],
+      "test": [
+        "(105).jpg",
+        "(108).jpg",
+        "Screen Shot 2018-06-12 at 10.05.20 PM.png",
+        "freshPotato (109).jpg",
+        "freshPotato (112).jpg",
+        "freshStrawberry (30).jpg"
+      ]
+    },
+    "MINOR_DEFECT": {
+      "train": [
+        "(108).jpg",
+        "(150).jpg",
+        "(262).jpg",
+        "Screen Shot 2018-06-07 at 2.20.34 PM.png",
+        "Screen Shot 2018-06-07 at 2.20.46 PM.png",
+        "Screen Shot 2018-06-07 at 2.39.26 PM.png",
+        "Screen Shot 2018-06-07 at 2.58.04 PM.png",
+        "Screen Shot 2018-06-12 at 8.47.14 PM.png",
+        "Screen Shot 2018-06-12 at 8.49.41 PM.png",
+        "Screen Shot 2018-06-12 at 8.54.58 PM.png",
+        "Screen Shot 2018-06-12 at 8.59.15 PM.png",
+        "a_r013.png",
+        "p_r002.png",
+        "p_r033.png",
+        "p_r082.png",
+        "p_r136.png",
+        "rottenStrawberry (14).jpeg",
+        "rottenStrawberry (148).jpg",
+        "rottenStrawberry (2).jpeg",
+        "rottenStrawberry (417).jpg",
+        "rottenStrawberry (425).jpg"
+      ],
+      "val": [
+        "(168).jpg",
+        "Screen Shot 2018-06-12 at 8.50.15 PM.png",
+        "Screen Shot 2018-06-12 at 8.54.43 PM.png",
+        "p_r387.png"
+      ],
+      "test": [
+        "(135).jpg",
+        "(230).jpg",
+        "Screen Shot 2018-06-12 at 9.08.00 PM.png",
+        "freshPotato (114).jpg",
+        "p_r028.png",
+        "rottenStrawberry (373).jpg"
+      ]
+    },
+    "SPOILED": {
+      "train": [
+        "(105).jpg",
+        "(11).jpg",
+        "(141).jpg",
+        "(187).jpg",
+        "Screen Shot 2018-06-07 at 2.15.34 PM.png",
+        "Screen Shot 2018-06-07 at 2.16.18 PM.png",
+        "Screen Shot 2018-06-07 at 2.41.14 PM.png",
+        "Screen Shot 2018-06-12 at 8.47.28 PM.png",
+        "Screen Shot 2018-06-12 at 8.48.18 PM.png",
+        "Screen Shot 2018-06-12 at 8.52.11 PM.png",
+        "Screen Shot 2018-06-12 at 8.54.23 PM.png",
+        "Screen Shot 2018-06-12 at 8.55.28 PM.png",
+        "p_r003.png",
+        "p_r013.png",
+        "p_r020.png",
+        "p_r022.png",
+        "p_r024.png",
+        "p_r052.png",
+        "rottenStrawberry (1).png",
+        "rottenStrawberry (10).jpeg",
+        "rottenStrawberry (108).jpg",
+        "rottenStrawberry (11).jpeg",
+        "rottenStrawberry (13).jpeg"
+      ],
+      "val": [
+        "(115).jpg",
+        "Screen Shot 2018-06-07 at 2.20.29 PM.png",
+        "Screen Shot 2018-06-07 at 2.36.06 PM.png",
+        "Screen Shot 2018-06-12 at 8.50.26 PM.png",
+        "rottenStrawberry (15).jpeg"
+      ],
+      "test": [
+        "(205).jpg",
+        "Screen Shot 2018-06-07 at 2.33.47 PM.png",
+        "Screen Shot 2018-06-07 at 2.38.59 PM.png",
+        "Screen Shot 2018-06-12 at 8.50.04 PM.png",
+        "p_r006.png",
+        "rottenStrawberry (18).jpeg"
+      ]
+    }
+  }
+}

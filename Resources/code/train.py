@@ -1,6 +1,10 @@
+import argparse
+import random
+
 import torch
 import torch.nn as nn
 import torch.optim as optim
+import numpy as np
 from torchvision.models import mobilenet_v3_small, MobileNet_V3_Small_Weights
 from pathlib import Path
 from model import build_model
@@ -15,9 +19,19 @@ MODEL_SAVE_PATH = MODEL_SAVE_DIR / "mobilenetv3_freshness.pth"
 EPOCHS = 30 
 LEARNING_RATE = 0.0001
 
-def train_model():
+
+def set_seed(seed: int):
+    """Фиксирует зерно всех генераторов случайности: сплит, аугментации и
+    инициализация весов становятся воспроизводимыми."""
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+
+def train_model(seed: int):
+    set_seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Обучение запущено на: {device}")
+    print(f"Обучение запущено на: {device} (seed={seed})")
 
     train_loader, val_loader, train_dataset, val_dataset = get_dataloaders(batch_size=16)
     
@@ -28,7 +42,7 @@ def train_model():
     optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE)
     
     best_val_acc = 0.0
-    best_val_loss = 10.0
+    best_val_loss = float("inf")
 
     print("Начинаем обучение...")
     for epoch in range(EPOCHS):
@@ -74,14 +88,14 @@ def train_model():
                 correct_val += torch.sum(preds == labels.data)
                 
         epoch_val_loss = val_loss / len(val_dataset)
-        epoch_val_acc = correct_val.double() / len(val_dataset)
+        epoch_val_acc = correct_val.double().item() / len(val_dataset)
 
         print(f"Эпоха {epoch+1}/{EPOCHS} | "
               f"Train Loss: {epoch_train_loss:.4f} Acc: {epoch_train_acc:.4f} | "
               f"Val Loss: {epoch_val_loss:.4f} Acc: {epoch_val_acc:.4f}")
 
 
-        if epoch_val_acc >= best_val_acc and epoch_val_loss <= best_val_loss:
+        if epoch_val_acc - best_val_acc >= -0.1 and epoch_val_loss <= best_val_loss:
             best_val_acc = epoch_val_acc
             best_val_loss = epoch_val_loss
             torch.save(model.state_dict(), MODEL_SAVE_PATH)
@@ -90,4 +104,8 @@ def train_model():
     print(f"Обучение завершено. Итоговая модель лежит в {MODEL_SAVE_PATH}")
 
 if __name__ == "__main__":
-    train_model()
+    parser = argparse.ArgumentParser(description="Обучение классификатора свежести")
+    parser.add_argument("--seed", type=int, default=42,
+                        help="Зерно генератора случайности (воспроизводимость)")
+    args = parser.parse_args()
+    train_model(seed=args.seed)

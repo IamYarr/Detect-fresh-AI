@@ -14,6 +14,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 MODEL_PATH = BASE_DIR / "Resources" / "models" / "mobilenetv3_freshness.pth"
 TEST_DIR = BASE_DIR / "Resources" / "img" / "test"
 RESULTS_DIR = BASE_DIR / "Resources" / "results"
+IMAGES_DIR = RESULTS_DIR / "images"
+
+IMAGES_DIR.mkdir(parents=True, exist_ok=True)
 
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -74,17 +77,18 @@ def run_inference():
                 
                 pred_class = CLASSES[predicted_idx.item()]
                 conf_value = round(confidence.item(), 4)
-                if conf_value < 0.65:
-                    show_class=pred_class + " [MANUAL_REVIEW]"
-                else: show_class=pred_class
+                needs_review = conf_value < 0.65
 
                 # Сохраняем в массив для JSON
                 results_data.append({
                     "file_name": img_path.name,
                     "true_class": class_name,
-                    "predicted_class": show_class,
-                    "confidence": conf_value
+                    "predicted_class": pred_class,
+                    "confidence": conf_value,
+                    "needs_review": needs_review
                 })
+
+                show_class = f"{pred_class} [MANUAL_REVIEW]" if needs_review else pred_class
 
                 text = f"{show_class}: {conf_value:.2f}"
                 font = cv2.FONT_HERSHEY_SIMPLEX
@@ -116,7 +120,7 @@ def run_inference():
                 # Наносим текст
                 cv2.putText(img_bgr, text, (10, 10 + text_height), font, font_scale, color, thickness)
                 # 5. Сохраняем картинку с подписью
-                save_path = RESULTS_DIR / f"demo_{img_path.name}"
+                save_path = IMAGES_DIR / f"demo_{img_path.name}"
                 cv2.imwrite(str(save_path), img_bgr)
 
     # 6. Сохраняем JSON
@@ -124,7 +128,8 @@ def run_inference():
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(results_data, f, indent=4, ensure_ascii=False)
 
-    print(f"Готово! Обработано {len(results_data)} фото. Результаты в папке {RESULTS_DIR}")
+    print(f"Готово! Обработано {len(results_data)} фото. "
+          f"JSON: {json_path}, размеченные фото: {IMAGES_DIR}")
 
 if __name__ == "__main__":
     run_inference()
