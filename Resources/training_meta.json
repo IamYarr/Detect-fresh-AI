@@ -1,0 +1,9 @@
+{
+  "seed": 7,
+  "epochs": 30,
+  "learning_rate": 0.0001,
+  "best_epoch": 30,
+  "best_val_loss": 0.6826,
+  "best_val_acc": 0.7692,
+  "model_file": "mobilenetv3_freshness.pth"
+}

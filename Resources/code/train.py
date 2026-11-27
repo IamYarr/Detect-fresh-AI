@@ -1,4 +1,5 @@
 import argparse
+import json
 import random
 
 import torch
@@ -15,6 +16,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 MODEL_SAVE_DIR = BASE_DIR / "Resources" / "models"
 MODEL_SAVE_DIR.mkdir(parents=True, exist_ok=True) 
 MODEL_SAVE_PATH = MODEL_SAVE_DIR / "mobilenetv3_freshness.pth"
+TRAINING_META_PATH = BASE_DIR / "Resources" / "training_meta.json"
 
 EPOCHS = 30 
 LEARNING_RATE = 0.0001
@@ -102,6 +104,19 @@ def train_model(seed: int):
             print(f" -> Сохранена новая лучшая модель!")
 
     print(f"Обучение завершено. Итоговая модель лежит в {MODEL_SAVE_PATH}")
+
+    TRAINING_META_PATH.write_text(
+        json.dumps({
+            "seed": seed,
+            "epochs": EPOCHS,
+            "learning_rate": LEARNING_RATE,
+            "best_val_loss": round(best_val_loss, 4),
+            "best_val_acc": round(best_val_acc, 4),
+            "model_file": MODEL_SAVE_PATH.name,
+        }, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    print(f"Параметры обучения сохранены: {TRAINING_META_PATH}")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Обучение классификатора свежести")
