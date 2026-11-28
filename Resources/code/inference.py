@@ -1,3 +1,4 @@
+import argparse
 import os
 import cv2
 import json
@@ -27,7 +28,11 @@ COLORS = {
     "SPOILED": (0, 0, 255)       # Красный
 }
 
-def run_inference():
+# Порог уверенности для ручного контроля (calibrated по threshold_sweep.py на val)
+DEFAULT_THRESHOLD = 0.65
+
+def run_inference(threshold: float = DEFAULT_THRESHOLD):
+    print(f"Порог ручного контроля: {threshold}")
     # Проверка наличия обученной модели
     if not MODEL_PATH.exists():
         print(f"Ошибка: Веса модели не найдены по пути {MODEL_PATH}")
@@ -77,7 +82,7 @@ def run_inference():
                 
                 pred_class = CLASSES[predicted_idx.item()]
                 conf_value = round(confidence.item(), 4)
-                needs_review = conf_value < 0.65
+                needs_review = conf_value < threshold
 
                 # Сохраняем в массив для JSON
                 results_data.append({
@@ -132,4 +137,9 @@ def run_inference():
           f"JSON: {json_path}, размеченные фото: {IMAGES_DIR}")
 
 if __name__ == "__main__":
-    run_inference()
+    parser = argparse.ArgumentParser(description="Инференс на тестовой выборке")
+    parser.add_argument("--threshold", type=float, default=DEFAULT_THRESHOLD,
+                        help="Порог уверенности для needs_review (по умолчанию 0.65, "
+                             "калибровка: threshold_sweep.py)")
+    args = parser.parse_args()
+    run_inference(threshold=args.threshold)
